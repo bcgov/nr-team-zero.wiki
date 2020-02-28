@@ -18,6 +18,48 @@ https://apps.nrs.gov.bc.ca/int/confluence/display/ZERO/How-to+articles
 * [https://github.com/BCDevOps/nr-pipeline-ext](https://github.com/BCDevOps/nr-pipeline-ext)
 * Hello world app (Java app - demo of `nr-pipeline-ext` implementation) [https://apps.nrs.gov.bc.ca/int/stash/projects/ZERO/repos/hello-world-app/browse](https://apps.nrs.gov.bc.ca/int/stash/projects/ZERO/repos/hello-world-app/browse)
 
+# Pull Request Workflow
+* Create a branch from the fork (branch name is the description of work, i.e. shortened ticket name)
+* Create PR (description contains `Jira` issue #)
+* Tag 2 developers (last one to touch code + one other)
+* Reviewers either set the status to 'Approve' or 'Request Changes'
+* Once approved, submitter `Squash` (not `Merge`) code (kicks off `Github Actions`)
+* Submitter ensures all `Github Actions` completes successfully 
+* Run migrations if needed (submitter)
+
+# Code Review
+The team agrees to focus the code review on the following topics and concerns:
+### Security
+* Permissions
+* Privacy
+* Sensitive Info
+* Gov/cluster
+### Code smells
+* Bad architecture
+* Validate and verify model adds/removes
+### Testing
+* Unit tests cover the change in the pull request
+* Sensible unit tests
+* Functionality
+* Does it work?
+* Regression test?
+* Check edge cases
+* Correctly 'solves' the issue
+### Comments
+* Explain the reason for the code not what the code is doing
+* Effectively used - clear and where appropriate (must for complex/unique code)
+* Should help future developers understand what's going on
+### Industry Best Practices
+* Code is reused where possible
+* Remove unused, dead, and debugging code
+* Performance - e.g loops, conditionals, etc
+* Variable names are reasonable and easy to understand 
+* Modern ES6 syntax
+* Make sure null/undefined is handled
+* Model changes and factories are sync'ed
+* Don't console log on frontend - use logger on API
+* Keep PR code less than 600 lines (generally)
+
 # Local development
 ### Trying out `Hello-world` app locally to build/deploy it to Openshift
 ## Option 1 - use Bitbucket as a source
@@ -42,3 +84,4 @@ https://apps.nrs.gov.bc.ca/int/confluence/display/ZERO/How-to+articles
 * Paste it to your terminal (bash)
 * Exec `../npmw ci && DEBUG='info:*' ${WORKSPACE}/npmw run build -- --pr=999 --dev-mode=true` to start Openshift build
 * Exec `../npmw ci && DEBUG='info:*' ${WORKSPACE}/npmw run deploy -- --pr=999 --env=dev --local-mode=true` to deploy your build to dev environment
+
