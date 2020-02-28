@@ -23,7 +23,7 @@ https://apps.nrs.gov.bc.ca/int/confluence/display/ZERO/How-to+articles
 * Create PR (description contains `Jira` issue #)
 * Tag 2 developers (last one to touch code + one other)
 * Reviewers either set the status to 'Approve' or 'Request Changes'
-* Once approved, submitter `Squash` (not `Merge`) code (kicks off `Github Actions`)
+* Once approved, submitter `Squash and Merge` (not just `Merge`) code (kicks off `Github Actions`)
 * Submitter ensures all `Github Actions` completes successfully 
 * Run migrations if needed (submitter)
 
