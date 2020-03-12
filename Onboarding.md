@@ -21,10 +21,10 @@ https://apps.nrs.gov.bc.ca/int/confluence/display/ZERO/How-to+articles
 # Pull Request Workflow
 * Create a branch from the fork (branch name is the description of work, i.e. shortened ticket name)
 * Create PR (description contains `Jira` issue #)
+* Submitter ensures all `Github Actions` completes successfully 
 * Tag 2 developers (last one to touch code + one other)
 * Reviewers either set the status to 'Approve' or 'Request Changes'
 * Once approved, submitter `Squash and Merge` (not just `Merge`) code (kicks off `Github Actions`)
-* Submitter ensures all `Github Actions` completes successfully 
 * Run migrations if needed (submitter)
 
 # Code Review
