@@ -19,7 +19,7 @@ https://apps.nrs.gov.bc.ca/int/confluence/display/ZERO/How-to+articles
 * Hello world app (Java app - demo of `nr-pipeline-ext` implementation) [https://apps.nrs.gov.bc.ca/int/stash/projects/ZERO/repos/hello-world-app/browse](https://apps.nrs.gov.bc.ca/int/stash/projects/ZERO/repos/hello-world-app/browse)
 
 # Linting
-### In order to make sure every team's developer is on the same page in terms of code styles we implemented `Javascript Standard` convention via ESlint and Prettier plugins. Here are the steps to get installed it on your VSCode IDE:
+In order to make sure every team's developer is on the same page in terms of code styles we implemented `Javascript Standard` convention via ESlint and Prettier plugins. Here are the steps to get installed it on your VSCode IDE:
 * Install [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) plugin for VSCode
 * Install [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) plugin for VSCode
 * Add/Edit these lines in your settings.json:
