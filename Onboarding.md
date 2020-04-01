@@ -20,6 +20,7 @@ https://apps.nrs.gov.bc.ca/int/confluence/display/ZERO/How-to+articles
 
 # Linting
 In order to make sure every team's developer is on the same page in terms of code styles we implemented `Javascript Standard` convention via ESlint and Prettier plugins. Here are the steps to get installed it on your VSCode IDE:
+* exec `cd nr-pipeline-ext`
 * exec `npm install`
 * Install [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) plugin for VSCode
 * Install [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) plugin for VSCode
