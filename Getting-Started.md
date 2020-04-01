@@ -66,14 +66,14 @@ FAQs:
 
 To run in debug mode in vscode, click on debug icon -> create a new run configuration -> select file type nodejs. This would create a file called launch.json under .vscode folder (This folder is already set to be ignored by git). Replace the file content with the following content:
 
-\{
+`\{
     // Use IntelliSense to learn about possible attributes.
     // Hover to view descriptions of existing attributes.
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
 
-        {
+        \{
             "type": "node",
             "request": "launch",
             "name": "Build",
@@ -90,8 +90,8 @@ To run in debug mode in vscode, click on debug icon -> create a new run configur
             ],
             "env": { "DEBUG":"*"},
             "console": "integratedTerminal"
-        },
-        {
+        \},
+        \{
             "type": "node",
             "request": "launch",
             "name": "Deploy",
@@ -107,8 +107,8 @@ To run in debug mode in vscode, click on debug icon -> create a new run configur
             ],
             "env": { "DEBUG":"*"},
             "console": "integratedTerminal"
-        },
-        {
+        \},
+        \{
             "type": "node",
             "request": "launch",
             "name": "Clean",
@@ -126,9 +126,9 @@ To run in debug mode in vscode, click on debug icon -> create a new run configur
             ],
             "env": { "DEBUG":"*"},
             "console": "integratedTerminal"
-        }
+        \}
     ]
-}
+\}`
 
 Uncomment dev-mode=true if you want the changes to be picked from your local branch instead of git, this is especially useful when openshift cannot connect to bitbucket due to firewall issues.
       For windows users, we are sorry, this option will not currently work well, since it runs the build in binary mode while using this option and uploads the directory as a tar. So what you can do for a local build is:
