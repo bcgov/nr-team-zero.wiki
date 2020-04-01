@@ -64,71 +64,71 @@ FAQs:
         Add, --git.change.target=<target branch>, if you want to see git verification (Git verification is used to check if source branch and target branch are out of sync)
        Add, --git.change.target=<master>, if you want to see jira changes
 
-To run in debug mode in vscode, click on debug icon -> create a new run configuration -> select file type nodejs. This would create a file called launch.json under .vscode folder (This folder is already set to be ignored by git) . Replace the file content with the following content:
+To run in debug mode in vscode, click on debug icon -> create a new run configuration -> select file type nodejs. This would create a file called launch.json under .vscode folder (This folder is already set to be ignored by git). Replace the file content with the following content:
 
-`{
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
-    "version": "0.2.0",
-    "configurations": [
+`{`
+    `// Use IntelliSense to learn about possible attributes.`
+    `// Hover to view descriptions of existing attributes.`
+    `// For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387`
+    `"version": "0.2.0",`
+    `"configurations": [`
 
-        {
-            "type": "node",
-            "request": "launch",
-            "name": "Build",
-            "cwd": "${workspaceFolder}/.pipeline",
-            "program": "${workspaceFolder}/.pipeline/build.js",
-            "args": [
-                "--pr=<pr-node>",
-                "--git.branch.name=<current-branch-name>",
-                "--git.branch.merge=<current-branch-name>",
-                "--git.branch.remote=<current-branch-name>",
-                "--git.url=<git url>", 
-                // "--change-target=<target branch>",
-                // "--dev-mode=true
-            ],
-            "env": { "DEBUG":"*"},
-            "console": "integratedTerminal"
-        },
-        {
-            "type": "node",
-            "request": "launch",
-            "name": "Deploy",
-            "cwd": "${workspaceFolder}/.pipeline",
-            "program": "${workspaceFolder}/.pipeline/deploy.js",
-            "args": [
-                 "--pr=<pr-node>",
-                "--git.branch.name=<current-branch-name>",
-                "--git.branch.merge=<current-branch-name>",
-                "--git.branch.remote=<current-branch-name>",
-                "--git.url=<git url>", 
-                // "--local-mode=true
-            ],
-            "env": { "DEBUG":"*"},
-            "console": "integratedTerminal"
-        },
-        {
-            "type": "node",
-            "request": "launch",
-            "name": "Clean",
-            "cwd": "${workspaceFolder}/.pipeline",
-            "program": "${workspaceFolder}/.pipeline/clean.js",
-            "args": [
-                "--env=transient",
-                "--pr=<pr-node>",
-                "--git.branch.name=<current-branch-name>",
-                "--git.branch.merge=<current-branch-name>",
-                "--git.branch.remote=<current-branch-name>",
-                "--git.url=<git url>", 
-                // "--change-target=<target branch>",
-                // "--dev-mode=true
-            ],
-            "env": { "DEBUG":"*"},
-            "console": "integratedTerminal"
-        }
-    ]
-}`
+        `{`
+            `"type": "node",`
+            `"request": "launch",`
+            `"name": "Build",`
+            `"cwd": "${workspaceFolder}/.pipeline",`
+            `"program": "${workspaceFolder}/.pipeline/build.js",`
+            `"args": [`
+                `"--pr=<pr-node>",`
+                `"--git.branch.name=<current-branch-name>",`
+                `"--git.branch.merge=<current-branch-name>",`
+                `"--git.branch.remote=<current-branch-name>",`
+                `"--git.url=<git url>", `
+                `// "--change-target=<target branch>",`
+                `// "--dev-mode=true`
+            `],`
+            `"env": { "DEBUG":"*"},`
+            `"console": "integratedTerminal"`
+        `},`
+        `{`
+            `"type": "node",`
+            `"request": "launch",`
+            `"name": "Deploy",`
+            `"cwd": "${workspaceFolder}/.pipeline",`
+            `"program": "${workspaceFolder}/.pipeline/deploy.js",`
+            `"args": [`
+                 `"--pr=<pr-node>",`
+                `"--git.branch.name=<current-branch-name>",`
+                `"--git.branch.merge=<current-branch-name>",`
+                `"--git.branch.remote=<current-branch-name>",`
+                `"--git.url=<git url>", `
+                `// "--local-mode=true`
+            `],`
+            `"env": { "DEBUG":"*"},`
+            `"console": "integratedTerminal"`
+        `},`
+        `{`
+            `"type": "node",`
+            `"request": "launch",`
+            `"name": "Clean",`
+            `"cwd": "${workspaceFolder}/.pipeline",`
+            `"program": "${workspaceFolder}/.pipeline/clean.js",`
+            `"args": [`
+                `"--env=transient",`
+                `"--pr=<pr-node>",`
+                `"--git.branch.name=<current-branch-name>",`
+                `"--git.branch.merge=<current-branch-name>",`
+                `"--git.branch.remote=<current-branch-name>",`
+                `"--git.url=<git url>", `
+                `// "--change-target=<target branch>",`
+                `// "--dev-mode=true`
+            `],`
+            `"env": { "DEBUG":"*"},`
+            `"console": "integratedTerminal"`
+        `}`
+    `]`
+`}`
 
 Uncomment dev-mode=true if you want the changes to be picked from your local branch instead of git, this is especially useful when openshift cannot connect to bitbucket due to firewall issues.
       For windows users, we are sorry, this option will not currently work well, since it runs the build in binary mode while using this option and uploads the directory as a tar. So what you can do for a local build is:
