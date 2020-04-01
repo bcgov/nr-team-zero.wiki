@@ -43,4 +43,101 @@ Most of the legacy applications have been developed by vendors and may not be op
 
 ### Why did we separate Application and Database Repo?
 
-    1. We have 2 pipelines; One for making application changes 
+    1. We have 2 pipelines; One for making application changes and One for database migrations, we don't want the application to be redeployed for every database change. If the application needs to be changed along with a Database change, the order of these changes will be coordinated on Jira.
+    2. Application and Databases mostly have separate projects in Jira and Bitbucket.
+
+### How do you start?
+
+    1. Explore the hello world application in Openshift at https://hello-world-prod-perrsi-prod.pathfinder.gov.bc.ca/pub/hello-world 
+    2. Try changing the background color of this application (We don't mind these changes!)
+      i. To change the background color, first, go to the ZERO Project in Jira (https://apps.nrs.gov.bc.ca/int/jira/projects/ZERO) and create an issue of type bug/story and describe why you would like a new color (eg: to Learn the process, or actually give it a better shade). This is where we want any team to start. We want product owners/business area/developers to create backlog items for bugs or new features. When the product owner is ready to push a change, he/she creates an RFC or a Request for Change (this is the standard practice followed by IITD). An RFC encompasses one or bug tickets.
+   ii. Take charge and create an issue of type RFC in the ZERO Jira Project.
+  For the next steps, Refer the video: https://apps.nrs.gov.bc.ca/int/stash/projects/ZERO/repos/teamzero-videos-and-docs/browse/Pipeline-Demo.mp4 and this document: https://apps.nrs.gov.bc.ca/int/stash/projects/ZERO/repos/teamzero-videos-and-docs/browse/PipelineFlowDiagram.docx
+
+FAQs:
+  1. What is Jenkins is not working?
+     This happens very rarely, in case there are firewall issues on Openshift or bitbucket/jira server, in which case, you can run the command locally.
+
+     1. In you hello-world-app repo, go to .pipeline folder
+     2. run, npm ci
+     3. run,  npm run build -- --pr=<pr-number> --git.branch.name=<current-branch-name> --git.branch.merge=<current-branch-name> --git.branch.remote=<git.branch.remote> --git.url=<git-remote-url> 
+        Add, --git.change.target=<target branch>, if you want to see git verification (Git verification is used to check if source branch and target branch are out of sync)
+       Add, --git.change.target=<master>, if you want to see jira changes
+
+To run in debug mode in vscode, click on debug icon -> create a new run configuration -> select file type nodejs. This would create a file called launch.json under .vscode folder (This folder is already set to be ignored by git) . Replace the file content with the following content:
+
+`{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Build",
+            "cwd": "${workspaceFolder}/.pipeline",
+            "program": "${workspaceFolder}/.pipeline/build.js",
+            "args": [
+                "--pr=<pr-node>",
+                "--git.branch.name=<current-branch-name>",
+                "--git.branch.merge=<current-branch-name>",
+                "--git.branch.remote=<current-branch-name>",
+                "--git.url=<git url>", 
+                // "--change-target=<target branch>",
+                // "--dev-mode=true
+            ],
+            "env": { "DEBUG":"*"},
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Deploy",
+            "cwd": "${workspaceFolder}/.pipeline",
+            "program": "${workspaceFolder}/.pipeline/deploy.js",
+            "args": [
+                 "--pr=<pr-node>",
+                "--git.branch.name=<current-branch-name>",
+                "--git.branch.merge=<current-branch-name>",
+                "--git.branch.remote=<current-branch-name>",
+                "--git.url=<git url>", 
+                // "--local-mode=true
+            ],
+            "env": { "DEBUG":"*"},
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Clean",
+            "cwd": "${workspaceFolder}/.pipeline",
+            "program": "${workspaceFolder}/.pipeline/clean.js",
+            "args": [
+                "--env=transient",
+                "--pr=<pr-node>",
+                "--git.branch.name=<current-branch-name>",
+                "--git.branch.merge=<current-branch-name>",
+                "--git.branch.remote=<current-branch-name>",
+                "--git.url=<git url>", 
+                // "--change-target=<target branch>",
+                // "--dev-mode=true
+            ],
+            "env": { "DEBUG":"*"},
+            "console": "integratedTerminal"
+        }
+    ]
+}`
+
+          Uncomment dev-mode=true if you want the changes to be picked from your local branch instead of git, this is especially useful when openshift cannot connect to bitbucket due to firewall issues.
+      For windows users, we are sorry, this option will not currently work well, since it runs the build in binary mode while using this option and uploads the directory as a tar. So what you can do for a local build is:
+From the main repo dir:
+       # oc -n perrsi-tools process -f openshift/hw-build.yaml | oc apply -f - 
+       # oc start-build hello-world-app --from-dir=.
+
+npm run build using [pipeline-cli](https://github.com/BCDevOps/pipeline-cli) utility (a wrapper for openshift commands) and [nr-pipeline-ext](https://github.com/BCDevOps/nr-pipeline-ext) utility (nodejs module developed by Team Zero for automating key steps in the pipeline to offer a single command line build and deploy, totally independent of the environment it is run in (jenkins/local workstation)). This basically builds an imagesteam tag for the application in Openshift. 
+
+The pipeline-cli utility is maintained by the BC Dev Exchange.
+
+    
