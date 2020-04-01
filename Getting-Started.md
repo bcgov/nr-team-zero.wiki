@@ -130,7 +130,7 @@ To run in debug mode in vscode, click on debug icon -> create a new run configur
     ]
 }`
 
-          Uncomment dev-mode=true if you want the changes to be picked from your local branch instead of git, this is especially useful when openshift cannot connect to bitbucket due to firewall issues.
+Uncomment dev-mode=true if you want the changes to be picked from your local branch instead of git, this is especially useful when openshift cannot connect to bitbucket due to firewall issues.
       For windows users, we are sorry, this option will not currently work well, since it runs the build in binary mode while using this option and uploads the directory as a tar. So what you can do for a local build is:
 From the main repo dir:
        # oc -n perrsi-tools process -f openshift/hw-build.yaml | oc apply -f - 
