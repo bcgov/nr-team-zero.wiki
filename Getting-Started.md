@@ -66,7 +66,7 @@ FAQs:
 
 To run in debug mode in vscode, click on debug icon -> create a new run configuration -> select file type nodejs. This would create a file called launch.json under .vscode folder (This folder is already set to be ignored by git). Replace the file content with the following content:
 
-{
+/{
     // Use IntelliSense to learn about possible attributes.
     // Hover to view descriptions of existing attributes.
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
