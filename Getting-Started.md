@@ -9,6 +9,7 @@ Checklist:
   These applications are mostly hosted on legacy servers. Team Zero is working on moving these applications from legacy servers to Openshift, making sure they are Cloud Native (Refer: https://thenewstack.io/10-key-attributes-of-cloud-native-applications) and using Continuous Delivery Principles (Refer: https://dzone.com/refcardz/continuous-delivery-patterns)
 
  Team Zero is currently focused on delivering Continuous Integration and Continuous Delivery Pipeline (Ci/CD) (Refer https://www.atlassian.com/continuous-delivery/principles/continuous-integration-vs-delivery-vs-deployment)
+Also good to refer the Data and Database Development Guidelines at : https://apps.nrs.gov.bc.ca/int/confluence/display/NRMDDDG/NRM+Data+and+Database+Development+Guidelines
 
 # Being Agile
 
@@ -18,7 +19,7 @@ Checklist:
   Backlog Grooming: During this session, we add new items to the backlog, and ensure all stories are written in the user story format, have a good description, have subtasks and have acceptance criteria.
   Sprint Planning: We plan on what we will work on in the next sprint, keeping in mind to pull in tasks based on our previous sprint Velocity (Number of story points completed) and set a goal that can be demoed during the Sprint Review to our major stakeholders.
 
-# Day 1 
+# Day 1 and Ahead
 
  1. Meet and greet your fellow team members. They are always willing to share what they know.
  2. Go through the Team Zero vision and goals on the confluence page
