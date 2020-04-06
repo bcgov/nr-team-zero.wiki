@@ -37,7 +37,7 @@ This Jenkinsfile is generic and can be used for any NRM repository.
 
 The npm run build command is invoked which runs the following scripts:
 
-  For application pipeline, the [basicJavaAppBuild.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicJavaAppBuild.js) script is run
+  For application pipeline, the [basicJavaAppBuild.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicJavaAppBuild.js) script is run.
   For database pipeline, the [basicOracleDatabaseBuild.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicOracleDatabaseBuild.js) is run. 
        
  Both these scripts, first verify if the source branch and target branch are out of sync using the isTargetBranchOutofSync() functionality defined in [gitOperation.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/GitOperation.js). If the source branch and target branch are found out of sync, the pipeline would fail, follow the steps given below to make them in sync and re-initiate the pipeline run :
@@ -78,7 +78,7 @@ Note: The jira webhook can be setup by a jira administrator in bitbucket by goin
   For the application pipeline, the [basicJavaAppDeploy.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicJavaAppDeploy.js) script is run.
   For the database pipeline, the [basicOracleDatabaseDeployment.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicOracleDatabaseDeployment.js) is run. 
   Both these scripts, again verify if the conditions for RFC and RFD are satisfied (as an additional measure to ensure jira transitions) and if ready, 
-  - the application pipeline uses the oc command line from pipeline-cli to process and apply the deployment template from openshift folder in the repository
+  - the application pipeline uses the oc command line from pipeline-cli to process and apply the deployment template from openshift folder in the repository.
   - the database pipeline uses [liquibase](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/Liquibase.js) to migrate the changes specified in the changelog file.
 
 
@@ -94,7 +94,7 @@ Note: The jira webhook can be setup by a jira administrator in bitbucket by goin
 
 ###  Stage 6 - Deploy to Test: Once the input signal is received from the event listener job, Jenkins moves on to deploy the changes to Test. 
 
- Both the application and database scripts, again verify if the conditions for RFC and RFD are satisfied and if ready, deploy the changes to Test
+ Both the application and database scripts, again verify if the conditions for RFC and RFD are satisfied and if ready, deploy the changes to Test.
 
 ###  Stage 7 - Approve PROD: This stage runs after the Deploy to Test and when the target branch is master. 
 
