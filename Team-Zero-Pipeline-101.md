@@ -62,4 +62,15 @@ The npm run build command is invoked which runs the following scripts:
 
   Currently, there is no Deploy to Dev stage defined for the Database Pipeline. The Deploy to Dev stage in the application pipeline deploys the application to a transient dev environment, which is basically a sandbox for developer to verify his changes. This stage is present in both CI and CI/CD pipelines.
 
-###  Stage 3 - Approve DLVR: This stage runs after the Deploy to Dev and when the target branch is master. This stage waits for approval from jira. During this stage, the business/development team transition the RFC and RFDs
+###  Stage 3 - Approve DLVR: This stage runs after the Deploy to Dev and when the target branch is master. 
+
+   This stage waits for approval from jira. During this stage, the business/development team transitions the RFC and RFDs. Each transition sends a trigger to Jenkins job (also known as the event listener job) configured using a webhook from jira. Each transition runs the [on_jira_event](https://apps.nrs.gov.bc.ca/int/stash/projects/ZERO/repos/nrm-jenkins/browse/docker/contrib/jenkins/configuration/scripts.groovy.d/on-jira-event.groovy) project(which is a groovy script) in Jenkins. This scripts verifies the triggers for RFC or RFD issue types and checks if the following conditions are satisfied. If all the conditions are satisfied, it looks for the job with the PR number (this is obtained from information passed by jira), looks for a build corresponding to the PR number awaiting approval, verifies if the trigger from the Jira the job waiting for approval are for the same environment (DLVR, test and prod; this is done using ids for input stages in Jenkinsfile) and sends an input signal.
+ The input stage in the Jenkinsfile has been configured to accept the signal provided by the System or any administrator only. If a developer clicks proceed, there will be no input signal received by Jenkins.
+
+Conditions for Verification
+----------------------------
+
+     1. RFC should be authorized to DLVR 
+     2.
+
+         
