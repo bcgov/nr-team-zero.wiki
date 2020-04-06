@@ -69,8 +69,7 @@ The npm run build command is invoked which runs the following scripts:
 
 Conditions for Verification
 ----------------------------
-
-     1. RFC should be authorized to DLVR 
-     2. [RFD to DLVR should be approved based on given conditions](https://github.com/bcgov/nr-team-zero/blob/master/RFD-Approval.png)
+ -  RFC should be authorized to DLVR 
+ -  [RFD to DLVR](https://github.com/bcgov/nr-team-zero/blob/master/RFD-Approval.png) should be approved based on given conditions 
 
          
