@@ -33,7 +33,7 @@
  If open Pull Requests are found or changed by commits, it triggers the [MultiBranch Pipeline ](https://jenkins.io/doc/book/pipeline/multibranch/) job to run. This job is configured to execute the [Jenkinsfile](https://jenkins.io/doc/book/pipeline/jenkinsfile/) available in the repository when run.
 This Jenkinsfile is generic and can be used for any NRM repository.
 
-### Stage Build: The first stage configured in the Jenkinsfile is the Build Stage.
+### Stage 1 -  Build: The first stage configured in the Jenkinsfile is the Build Stage.
 
 The npm run build command is invoked which runs the following scripts:
 
@@ -58,8 +58,8 @@ The npm run build command is invoked which runs the following scripts:
 
 
 
-### Stage Deploy to Dev: Once the build stage executes succesfully, jenkins moves on to the next stage defined in the Jenkinsfile which is Deploy to Dev. 
+### Stage 2 - Deploy to Dev: Once the build stage executes succesfully, jenkins moves on to the next stage defined in the Jenkinsfile which is Deploy to Dev. 
 
   Currently, there is no Deploy to Dev stage defined for the Database Pipeline. The Deploy to Dev stage in the application pipeline deploys the application to a transient dev environment, which is basically a sandbox for developer to verify his changes. This stage is present in both CI and CI/CD pipelines.
 
-###  Stage Approve DLVR : This stage runs after the Deploy to Dev and when the target branch is master. This stage waits for approval from jira. During this stage, the business/development team transition the RFC and RFDs
+###  Stage 3 - Approve DLVR: This stage runs after the Deploy to Dev and when the target branch is master. This stage waits for approval from jira. During this stage, the business/development team transition the RFC and RFDs
