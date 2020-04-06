@@ -64,12 +64,14 @@ The npm run build command is invoked which runs the following scripts:
 
 ###  Stage 3 - Approve DLVR: This stage runs after the Deploy to Dev and when the target branch is master. 
 
-   This stage waits for approval from jira. During this stage, the business/development team transitions the RFC and RFDs. Each transition sends a trigger to Jenkins job (also known as the event listener job) configured using a webhook from jira. Each transition runs the [on_jira_event](https://apps.nrs.gov.bc.ca/int/stash/projects/ZERO/repos/nrm-jenkins/browse/docker/contrib/jenkins/configuration/scripts.groovy.d/on-jira-event.groovy) project(which is a groovy script) in Jenkins. This scripts verifies the triggers for RFC or RFD issue types and checks if the following conditions are satisfied. If all the conditions are satisfied, it looks for the job with the PR number (this is obtained from information passed by jira), looks for a build corresponding to the PR number awaiting approval, verifies if the trigger from the Jira the job waiting for approval are for the same environment (DLVR, test and prod; this is done using ids for input stages in Jenkinsfile) and sends an input signal.
+   This stage waits for approval from jira. During this stage, the business/development team transitions the RFC and RFDs. Each transition sends a trigger to Jenkins job (also known as the event listener job) configured using a webhook from jira. Each transition runs the [on_jira_event](https://apps.nrs.gov.bc.ca/int/stash/projects/ZERO/repos/nrm-jenkins/browse/docker/contrib/jenkins/configuration/scripts.groovy.d/on-jira-event.groovy) project(which is a groovy script) in Jenkins. This script (to view code for verification, click [here](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/jiraEventListenerScriptForJenkins.js)) verifies the triggers for RFC or RFD issue types and checks if the following conditions are satisfied. If all the conditions are satisfied, it looks for the job with the PR number (this is obtained from information passed by jira), looks for a build corresponding to the PR number awaiting approval, verifies if the trigger from the Jira the job waiting for approval are for the same environment (DLVR, test and prod; this is done using ids for input stages in Jenkinsfile) and sends an input signal.
  The input stage in the Jenkinsfile has been configured to accept the signal provided by the System or any administrator only. If a developer clicks proceed, there will be no input signal received by Jenkins.
 
-Conditions for Verification
-----------------------------
+#### Conditions for Verification
+
  -  RFC should be authorized to DLVR 
  -  [RFD to DLVR](https://github.com/bcgov/nr-team-zero/blob/master/RFD-Approval.png) should be approved based on given conditions 
 
-         
+###  Stage 4 - Deploy to DLVR: Once the input signal is received from the event listener job, Jenkins moves on to deploy the changes to DLVR.
+
+           
