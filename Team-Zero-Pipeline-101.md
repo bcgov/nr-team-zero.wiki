@@ -71,6 +71,6 @@ Conditions for Verification
 ----------------------------
 
      1. RFC should be authorized to DLVR 
-     2.
+     2. ![RFD to DLVR should be approved based on given conditions](https://github.com/bcgov/nr-team-zero/blob/master/RFD-Approval.png)
 
          
