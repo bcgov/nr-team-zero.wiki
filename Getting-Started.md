@@ -143,4 +143,12 @@ npm run build using [pipeline-cli](https://github.com/BCDevOps/pipeline-cli) uti
 
 The pipeline-cli utility is maintained by the BC Dev Exchange.
 
-    
+To deploy: run,  npm run deploy -- --pr=<pr-number> --env=<env> --git.branch.name=<current-branch-name> --git.branch.merge=<current-branch-name> --git.branch.remote=<git.branch.remote> --git.url=<git-remote-url> 
+        Add, --local-mode=true, if you don't want jira changes to be verified.
+There are 4 envs supported (refer to .pipeline/lib/config.js); dev, dlvr, test and prod for deployment; dev and dlvr are in the same namespaces, there is an additional dlvr namespace since most NRM applications have a hosted dlvr version. The *-tools namespace is generally used for building the images and hosting applications that support deployments (like jenkins).
+
+After deployment, don't forget to run clean to remove transient objects.
+     To deploy: run,  npm run deploy -- --pr=<pr-number> --env=transient --git.branch.name=<current-branch-name> --git.branch.merge=<current-branch-name> --git.branch.remote=<git.branch.remote> --git.url=<git-remote-url>
+
+This will help in removing objects from build and dev environments (refer to env marked as transient in .pipeline/lib/config.js) and help keep the openshift namespaces clean.
+
