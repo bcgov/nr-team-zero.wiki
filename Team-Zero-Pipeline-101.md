@@ -33,8 +33,31 @@
  If open Pull Requests are found or changed by commits, it triggers the [MultiBranch Pipeline ](https://jenkins.io/doc/book/pipeline/multibranch/) job to run. This job is configured to execute the [Jenkinsfile](https://jenkins.io/doc/book/pipeline/jenkinsfile/) available in the repository when run.
 This Jenkinsfile is generic and can be used for any NRM repository.
 
- The first stage configured in the Jenkinsfile is the Build Stage.
-        This stage runs the npm run build command and as part of this command, first verifies if the source branch and target branch are out of sync.
- 
-  
+### Stage Build: The first stage configured in the Jenkinsfile is the Build Stage.
 
+The npm run build command is invoked which runs the following scripts:
+
+     For application pipeline, the [basicJavaAppBuild.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicJavaAppBuild.js) script is run
+     For database pipeline, the [basicOracleDatabaseBuild.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicOracleDatabaseBuild.js) is run. 
+       
+     Both these scripts, first verify if the source branch and target branch are out of sync using the isTargetBranchOutofSync() functionality defined in [gitOperation.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/GitOperation.js). If the source branch and target branch are found out of sync, the pipeline would fail, follow the steps given below to make them in sync and re-initiate the pipeline run :
+
+```
+       git ls-remote origin refs/heads/TARGET_BRANCH #Returns the latest commit Hash on master
+   git rebase LATEST_COMMIT_HASH
+   git pull origin --rebase
+   git config --global push.default simple
+   git push -f
+```
+
+  The Application pipeline runs oc commands provided by pipeline-cli to process and apply the build templates placed in openshift folder within the repository.
+
+  Both the application and database pipelines, run the jira createRFD() function to create RFDs to DLVR, Test and Prod corresponding to the RFC. The RFC information is obtained from the release branch information and this is executed only when the pull request is from the release branch to the master, or when the change is ready to go to production. The CI/CD pipeline is run, which runs all the CI(Build, deployment to Dev) stages, along with deployments to DLVR, TEST and PROD environments.
+
+ Each RFD is labelled as auto to distinguish the RFDs created by the pipeline and also comes with one subtask each. 
+
+
+
+### Stage Deploy to Dev: Once the build stage executes succesfully, jenkins moves on to the next stage defined in the Jenkinsfile which is Deploy to Dev. Currently, there is no Deploy to Dev stage defined for the Database Pipeline. The Deploy to Dev stage in the application pipeline deploys the application to a transient dev environment, which is basically a sandbox for developer to verify his changes. This stage is present in both CI and CI/CD pipelines.
+
+### Stage Approve DLVR : This stage runs after the Deploy to Dev and when the target branch is master. This stage waits for approval from jira. During this stage, the business/development team transition the RFC and RFDs
