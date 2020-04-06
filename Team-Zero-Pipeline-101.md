@@ -43,7 +43,7 @@ The npm run build command is invoked which runs the following scripts:
      Both these scripts, first verify if the source branch and target branch are out of sync using the isTargetBranchOutofSync() functionality defined in [gitOperation.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/GitOperation.js). If the source branch and target branch are found out of sync, the pipeline would fail, follow the steps given below to make them in sync and re-initiate the pipeline run :
 
 ```
-       git ls-remote origin refs/heads/TARGET_BRANCH #Returns the latest commit Hash on master
+   git ls-remote origin refs/heads/TARGET_BRANCH #Returns the latest commit Hash on master
    git rebase LATEST_COMMIT_HASH
    git pull origin --rebase
    git config --global push.default simple
