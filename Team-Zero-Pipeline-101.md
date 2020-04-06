@@ -74,4 +74,12 @@ The npm run build command is invoked which runs the following scripts:
 
 ###  Stage 4 - Deploy to DLVR: Once the input signal is received from the event listener job, Jenkins moves on to deploy the changes to DLVR.
 
-           
+      For the application pipeline, the [basicJavaAppDeploy.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicJavaAppDeploy.js) script is run.
+     For the database pipeline, the [basicOracleDatabaseDeployment.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicOracleDatabaseDeployment.js) is run. 
+
+    Both these scripts, again verify if the conditions for RFC and RFD are satisfied (as an additional measure to ensure jira transitions) and if ready, 
+
+     the application pipeline uses the oc command line from pipeline-cli to process and apply the deployment template from openshift folder in the repository
+     the database pipeline uses [liquibase](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/Liquibase.js) to migrate the changes specified in the changelog file.
+
+
