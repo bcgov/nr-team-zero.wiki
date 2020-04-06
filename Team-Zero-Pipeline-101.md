@@ -73,13 +73,47 @@ The npm run build command is invoked which runs the following scripts:
  -  [RFD to DLVR](https://github.com/bcgov/nr-team-zero/blob/master/RFD-Approval.png) should be approved based on given conditions 
 
 ###  Stage 4 - Deploy to DLVR: Once the input signal is received from the event listener job, Jenkins moves on to deploy the changes to DLVR.
+  For the application pipeline, the [basicJavaAppDeploy.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicJavaAppDeploy.js) script is run.
+  For the database pipeline, the [basicOracleDatabaseDeployment.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicOracleDatabaseDeployment.js) is run. 
+  Both these scripts, again verify if the conditions for RFC and RFD are satisfied (as an additional measure to ensure jira transitions) and if ready, 
+  - the application pipeline uses the oc command line from pipeline-cli to process and apply the deployment template from openshift folder in the repository
+  - the database pipeline uses [liquibase](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/Liquibase.js) to migrate the changes specified in the changelog file.
 
-      For the application pipeline, the [basicJavaAppDeploy.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicJavaAppDeploy.js) script is run.
-     For the database pipeline, the [basicOracleDatabaseDeployment.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicOracleDatabaseDeployment.js) is run. 
 
-    Both these scripts, again verify if the conditions for RFC and RFD are satisfied (as an additional measure to ensure jira transitions) and if ready, 
+###  Stage 5 - Approve TEST: This stage runs after the Deploy to Dlvr and when the target branch is master. 
 
-     the application pipeline uses the oc command line from pipeline-cli to process and apply the deployment template from openshift folder in the repository
-     the database pipeline uses [liquibase](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/Liquibase.js) to migrate the changes specified in the changelog file.
+ The business verifies if the changes are as specified and go back to Jira for the approving the changes to move to Test.
 
+#### Conditions for Verification
+
+ -  RFD to DLVR should be closed
+ -  RFC should be authorized to TEST
+ -  [RFD to TEST](https://github.com/bcgov/nr-team-zero/blob/master/RFD-Approval.png) should be approved based on given conditions 
+
+###  Stage 6 - Deploy to Test: Once the input signal is received from the event listener job, Jenkins moves on to deploy the changes to Test. 
+
+ Both the application and database scripts, again verify if the conditions for RFC and RFD are satisfied and if ready, deploy the changes to Test
+
+###  Stage 7 - Approve PROD: This stage runs after the Deploy to Test and when the target branch is master. 
+
+ The business verifies if the changes are as specified and go back to Jira for the approving the changes to move to Prod.
+
+#### Conditions for Verification
+
+ -  RFD to TEST should be closed
+ -  RFC should be authorized to PROD
+ -  [RFD to PROD](https://github.com/bcgov/nr-team-zero/blob/master/RFD-Approval.png) should be approved based on given conditions 
+
+###  Stage 8 - Deploy to Prod: Once the input signal is received from the event listener job, Jenkins moves on to deploy the changes to Prod. 
+
+ Both the application and database scripts, again verify if the conditions for RFC and RFD are satisfied and if ready, deploy the changes to Prod.
+
+### Stage 9 - Cleanout: This stage comments the following on the pull request in bitbucket,
+
+  During CI Stages: Asks the developer to merge their Pull Request from feature branch to release branch.
+    Once the PR is merged, there is a git webhook setup from bitbucket which triggers the [on_git_event](https://apps.nrs.gov.bc.ca/int/stash/projects/ZERO/repos/nrm-jenkins/browse/docker/contrib/jenkins/configuration/scripts.groovy.d/on-gh-event.groovy) project to run on jenkins when Pull Requests are merged/deleted/declined. This job cleans up openshift objects using npm run clean on dev and build (transient) environments and deletes the source branch if not deleted.
+
+  During CI/CD Stages: Asks the developer to close the RFC and RFD to Prod. The RFC closure and RFD to Prod closure trigger the on_jira_event project in Jenkins, which verified if RFC and RFD are both closed using the script [jiraEventListenerScriptForMerge.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/jiraEventListenerScriptForMerge.js) and if it ready, it merges the Pull Request.
+
+ Once the PR is merged, there is a git webhook setup from bitbucket which triggers the [on_git_event](https://apps.nrs.gov.bc.ca/int/stash/projects/ZERO/repos/nrm-jenkins/browse/docker/contrib/jenkins/configuration/scripts.groovy.d/on-gh-event.groovy) project to run on jenkins when Pull Requests are merged/deleted/declined. This job cleans up openshift objects using npm run clean on dev and build (transient) environments and deletes the source branch if not deleted.
 
