@@ -28,7 +28,13 @@
 
   Team Zero idealizes the [git-flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) (Refer [here](https://lucamezzalira.com/2014/03/10/git-flow-vs-github-flow/) to understand the difference between git flow and github flow)
      
- On Jenkins, a job is manually configured to poll a repository every minute looking for open Pull requests. If open Pull Requests are found or changed by commits, it triggers the [MultiBranch Pipeline ](https://jenkins.io/doc/book/pipeline/multibranch/) job to run. This job is configured to execute the [Jenkinsfile](https://jenkins.io/doc/book/pipeline/jenkinsfile/) available in the repository when run.
+ On Jenkins, a job is manually configured to poll a repository every minute looking for open Pull requests. The config of this job obtained from https://Jenkins-URL/job-name/config.xml, is stored in the Jenkins code repository to make it persistent. The Jenkins build and deployments are manually done by the DevOps specialist on the team. 
+
+ If open Pull Requests are found or changed by commits, it triggers the [MultiBranch Pipeline ](https://jenkins.io/doc/book/pipeline/multibranch/) job to run. This job is configured to execute the [Jenkinsfile](https://jenkins.io/doc/book/pipeline/jenkinsfile/) available in the repository when run.
+This Jenkinsfile is generic and can be used for any NRM repository.
+
+ The first stage configured in the Jenkinsfile is the Build Stage.
+        This stage runs the npm run build command and as part of this command, first verifies if the source branch and target branch are out of sync.
  
   
 
