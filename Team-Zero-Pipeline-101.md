@@ -37,10 +37,10 @@ This Jenkinsfile is generic and can be used for any NRM repository.
 
 The npm run build command is invoked which runs the following scripts:
 
-     For application pipeline, the [basicJavaAppBuild.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicJavaAppBuild.js) script is run
-     For database pipeline, the [basicOracleDatabaseBuild.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicOracleDatabaseBuild.js) is run. 
+  For application pipeline, the [basicJavaAppBuild.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicJavaAppBuild.js) script is run
+  For database pipeline, the [basicOracleDatabaseBuild.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/basicOracleDatabaseBuild.js) is run. 
        
-     Both these scripts, first verify if the source branch and target branch are out of sync using the isTargetBranchOutofSync() functionality defined in [gitOperation.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/GitOperation.js). If the source branch and target branch are found out of sync, the pipeline would fail, follow the steps given below to make them in sync and re-initiate the pipeline run :
+ Both these scripts, first verify if the source branch and target branch are out of sync using the isTargetBranchOutofSync() functionality defined in [gitOperation.js](https://github.com/BCDevOps/nr-pipeline-ext/blob/release/0.0.1/lib/GitOperation.js). If the source branch and target branch are found out of sync, the pipeline would fail, follow the steps given below to make them in sync and re-initiate the pipeline run :
 
 ```
    git ls-remote origin refs/heads/TARGET_BRANCH #Returns the latest commit Hash on master
