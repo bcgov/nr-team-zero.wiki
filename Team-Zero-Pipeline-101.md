@@ -24,7 +24,11 @@
 
  Jenkins supports master/slave architecture. Basically, the jenkins master is used as node that distributes the jobs across slave nodes. Each slave node is configured with 3 executors. Executors run jobs. If there is one slave, 3 pipeline jobs can run in parallel at a given time, the 4th will wait until an executor is free. So more the jobs you want to run, add more slave pods.
 
-## 
+## Team Zero Pipeline - deconstructed
+
+  Team Zero idealizes the [git-flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) (Refer [here](https://lucamezzalira.com/2014/03/10/git-flow-vs-github-flow/) to understand the difference between git flow and github flow)
      
+ On Jenkins, a job is manually configured to poll a repository every minute looking for open Pull requests. If open Pull Requests are found or changed by commits, it triggers the [MultiBranch Pipeline ](https://jenkins.io/doc/book/pipeline/multibranch/) job to run. This job is configured to execute the [Jenkinsfile](https://jenkins.io/doc/book/pipeline/jenkinsfile/) available in the repository when run.
+ 
   
 
