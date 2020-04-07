@@ -70,15 +70,11 @@ Applications Delivery has developed an automation script to move from svn to bit
        5.13. Build and Deploy the application to Oepnshift using the steps mentioned in [Getting Started](https://github.com/bcgov/nr-team-zero/wiki/Getting-Started) Page with minimal application changes.
 
 6. Add Jenkins job for irs pipeline in common jenkins:
+  Under Natural Resource Ministries Continuous Deployment namespace Jenkins, Create a Jenkins job or clone job from existing one
+  Save Jenkins job configuration:
+    - Go to the current jenkins job configuration, https://jenkins-url/config.xml.
 
-Under Natural Resource Ministries Continuous Deployment namespace Jenkins
-
-Create a Jenkins job or clone job from existing one
-Save Jenkins job configuration:
-
-- Go to the current jenkins job configuration, https://jenkins-url/config.xml.
-
-- Copy the contents and add them into nrm-jenkins repo.
+    - Copy the contents and add them into nrm-jenkins repo.
 
 
  
