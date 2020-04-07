@@ -67,7 +67,7 @@ Applications Delivery has developed an automation script to move from svn to bit
 
         `oc tag ywinub-tools/ha-tomcat9:9.0.30 [namespace]-tools/ha-tomcat9:9.0.30
 
-       5.13. Build and Deploy the application to Oepnshift using the steps mentioned in Getting Started Page with minimal application changes.
+       5.13. Build and Deploy the application to Oepnshift using the steps mentioned in [Getting Started](https://github.com/bcgov/nr-team-zero/wiki/Getting-Started) Page with minimal application changes.
 
 6. Add Jenkins job for irs pipeline in common jenkins:
 
